@@ -15,6 +15,11 @@ documented and ready to wire in.
 
 ---
 
+
+## Screenshots
+
+![WorkHop - login screen with demo accounts](docs/screenshots/workhop.png)
+
 ## Quick start
 
 ```bash
