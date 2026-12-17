@@ -1,0 +1,22 @@
+node_modules
+.next
+out
+dist
+*.tsbuildinfo
+next-env.d.ts
+
+# Local development database (demo mode) — never commit
+.data/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# Secrets
+.env
+.env.local
+.env*.local
+
+# Logs / OS
+npm-debug.log*
+.DS_Store

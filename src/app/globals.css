@@ -1,0 +1,281 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   WorkHop design tokens — warm beige, calm and premium.
+--------------------------------------------------------------------------- */
+@theme {
+  --color-canvas: #f3ebdd;
+  --color-canvas-deep: #ebe1cf;
+  --color-surface: #fffdf7;
+  --color-surface-muted: #f8f3e8;
+  --color-ink: #302d29;
+  --color-ink-soft: #817568;
+  --color-ink-faint: #a2988a;
+  --color-primary: #596747;
+  --color-primary-strong: #46523a;
+  --color-primary-soft: #e8ecdf;
+  --color-accent: #b65f37;
+  --color-accent-soft: #f6e7dd;
+  --color-line: #d8ccba;
+  --color-line-strong: #c6b79f;
+  --color-danger: #a33d2f;
+  --color-danger-soft: #f7e7e4;
+  --color-success: #2f7a4f;
+  --color-success-soft: #e3f0e7;
+
+  --font-sans: var(--font-inter), "DM Sans", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+
+  --shadow-panel: 0 1px 2px rgba(48, 45, 41, 0.05), 0 16px 40px -20px rgba(48, 45, 41, 0.35);
+  --shadow-float: 0 2px 6px rgba(48, 45, 41, 0.08), 0 24px 60px -28px rgba(48, 45, 41, 0.45);
+  --shadow-marker: 0 2px 6px rgba(48, 45, 41, 0.35);
+
+  --animate-fade-in: fade-in 0.35s ease both;
+  --animate-rise: rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@layer base {
+  html {
+    height: 100%;
+  }
+  body {
+    min-height: 100%;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: #dfe4d3;
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.015em;
+  }
+}
+
+@layer components {
+  .panel {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: 18px;
+    box-shadow: var(--shadow-panel);
+  }
+
+  .label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--color-ink-soft);
+    margin-bottom: 0.3rem;
+  }
+
+  .input {
+    width: 100%;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    padding: 0.6rem 0.8rem;
+    font-size: 0.925rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .input::placeholder {
+    color: var(--color-ink-faint);
+  }
+  .input:hover {
+    border-color: var(--color-line-strong);
+  }
+  .input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(89, 103, 71, 0.16);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 12px;
+    padding: 0.6rem 1.05rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease,
+      transform 0.1s ease;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+  }
+  .btn-primary {
+    background: var(--color-primary);
+    color: #fbfaf5;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-primary-strong);
+  }
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid var(--color-line);
+    color: var(--color-ink);
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background: var(--color-surface-muted);
+    border-color: var(--color-line-strong);
+  }
+  .btn-soft {
+    background: var(--color-primary-soft);
+    color: var(--color-primary-strong);
+  }
+  .btn-soft:hover:not(:disabled) {
+    background: #dde4cf;
+  }
+  .btn-danger {
+    background: var(--color-danger-soft);
+    color: var(--color-danger);
+    border: 1px solid #eccfc9;
+  }
+  .btn-sm {
+    padding: 0.38rem 0.7rem;
+    font-size: 0.82rem;
+    border-radius: 10px;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border-radius: 999px;
+    padding: 0.28rem 0.7rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    color: var(--color-ink-soft);
+    transition: all 0.14s ease;
+    cursor: pointer;
+  }
+  .chip:hover {
+    border-color: var(--color-line-strong);
+    color: var(--color-ink);
+  }
+  .chip[data-active="true"] {
+    background: var(--color-primary-soft);
+    border-color: var(--color-primary);
+    color: var(--color-primary-strong);
+  }
+
+  .hairline {
+    border-color: var(--color-line);
+  }
+}
+
+/* --- Map surface ---------------------------------------------------------- */
+/* MapLibre stamps `maplibregl-map` onto the container we own and its stylesheet
+   is imported *after* this file, so `.maplibregl-map{position:relative}` used to
+   override a single-class `.map-root{position:absolute; inset:0}` — collapsing
+   the container to 0px and rendering the map invisibly. Size it through a
+   two-class selector instead, which outranks the vendor rule regardless of
+   stylesheet order. */
+.map-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.map-root.maplibregl-map {
+  position: relative;
+  overflow: hidden;
+  font: 12px/20px var(--font-sans);
+}
+.maplibregl-ctrl-attrib {
+  font-size: 10px;
+  background: rgba(255, 253, 247, 0.82) !important;
+  border-radius: 8px 0 0 0;
+}
+.maplibregl-ctrl-attrib a {
+  color: var(--color-ink-soft);
+}
+.maplibregl-ctrl-group {
+  border-radius: 12px !important;
+  overflow: hidden;
+  border: 1px solid var(--color-line) !important;
+  box-shadow: var(--shadow-panel) !important;
+}
+.maplibregl-ctrl-group button {
+  background: var(--color-surface) !important;
+  width: 32px !important;
+  height: 32px !important;
+}
+.maplibregl-canvas:focus {
+  outline: none;
+}
+
+/* Marker label layer readability */
+.job-label {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Thin scrollbars for panels */
+.thin-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border-radius: 8px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
